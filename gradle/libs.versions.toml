@@ -16,7 +16,7 @@ android-gradle = { module = "com.android.tools.build:gradle", version.ref = "and
 kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 
 # Extension API (stubs only; the app provides the implementation)
-extension-stubs = { module = "com.github.tsundoku-otaku:extensions-lib", version = "v1.4.4-r60-3" }
+extension-stubs = { module = "com.github.tsundoku-otaku:extensions-lib", version = "v1.6.0-4" }
 
 
 # Host-provided libraries
