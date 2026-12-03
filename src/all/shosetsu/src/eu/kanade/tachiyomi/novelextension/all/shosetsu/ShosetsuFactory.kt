@@ -18,7 +18,6 @@ import org.json.JSONObject
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
-@Suppress("UNUSED")
 class ShosetsuFactory : SourceFactory {
     private val hostContext by lazy { Injekt.get<Application>() }
 

@@ -18,9 +18,6 @@ import eu.kanade.tachiyomi.source.model.SChapter
 import keiyoushi.utils.getPreferences
 import kuchihige.source.NovelHttpSource
 import kuchihige.utils.setIcon
-import okhttp3.Request
-import okhttp3.Response
-import rx.Observable
 import app.shosetsu.lib.Filter as ShosetsuFilter
 
 /**
@@ -116,23 +113,15 @@ class ShosetsuExtensionAdapter(private val ext: LuaExtension, language: String) 
         return NovelsPage(novels, hasNextPage)
     }
 
-    override fun fetchPopularNovels(page: Int): Observable<NovelsPage> {
+    override suspend fun getPopularNovels(page: Int): NovelsPage {
         val listingIndex = getListingIndex("PRIMARY") ?: throw UnsupportedOperationException("No primary listing")
-        val listing = getListing(listingIndex, page)
-        return Observable.just(listing)
+        return getListing(listingIndex, page)
     }
 
-    override fun popularNovelsParse(response: Response): NovelsPage = throw UnsupportedOperationException("Not used")
-    override fun popularNovelsRequest(page: Int): Request = throw UnsupportedOperationException("Not used")
-
-    override fun fetchLatestUpdates(page: Int): Observable<NovelsPage> {
+    override suspend fun getLatestUpdates(page: Int): NovelsPage {
         val listingIndex = getListingIndex("SECONDARY") ?: throw UnsupportedOperationException("No secondary listing")
-        val listing = getListing(listingIndex, page)
-        return Observable.just(listing)
+        return getListing(listingIndex, page)
     }
-
-    override fun latestUpdatesParse(response: Response): NovelsPage = throw UnsupportedOperationException("Not used")
-    override fun latestUpdatesRequest(page: Int): Request = throw UnsupportedOperationException("Not used")
 
     override fun getFilterList(): FilterList = FilterList(
         buildList {
@@ -149,7 +138,7 @@ class ShosetsuExtensionAdapter(private val ext: LuaExtension, language: String) 
         },
     )
 
-    override fun fetchSearchNovels(page: Int, query: String, filters: FilterList): Observable<NovelsPage> {
+    override suspend fun getSearchNovels(page: Int, query: String, filters: FilterList): NovelsPage {
         // If query is not provided that is probably filtering, not search, and should still be handled
         if (!ext.hasSearch && query.isNotEmpty()) throw UnsupportedOperationException("Search not supported in this extensions")
 
@@ -207,40 +196,28 @@ class ShosetsuExtensionAdapter(private val ext: LuaExtension, language: String) 
             }
         }
 
-        return Observable.just(NovelsPage(novels.map { it.toSNovel() }, hasNextPage))
+        return NovelsPage(novels.map { it.toSNovel() }, hasNextPage)
     }
 
-    override fun searchNovelsParse(response: Response): NovelsPage = throw UnsupportedOperationException("Not used")
-    override fun searchNovelsRequest(
-        page: Int,
-        query: String,
-        filters: FilterList,
-    ): Request = throw UnsupportedOperationException("Not used")
-
-    override fun fetchChapterList(novel: SNovel): Observable<List<SChapter>> {
-        val chapters = ext
+    override suspend fun getNovelUpdate(
+        novel: SNovel,
+        chapters: List<SChapter>,
+        fetchDetails: Boolean,
+        fetchChapters: Boolean
+    ): SNovelUpdate {
+        val n = ext.parseNovel(novel.url, false).toSNovel()
+        val ch = ext
             .parseNovel(novel.url, true)
             .chapters
             .map { it.toSChapter(lang) }
             .reversed()
-        return Observable.just(chapters)
+
+        return SNovelUpdate(n, ch)
     }
-
-    override fun chapterListParse(response: Response): List<SChapter> = throw UnsupportedOperationException("Not used")
-
-    override fun getChapterUrl(chapter: SChapter): String = ext.expandURL(chapter.url, KEY_CHAPTER_URL)
-
-    override fun fetchNovelDetails(novel: SNovel): Observable<SNovel> {
-        val parsedNovel = ext.parseNovel(novel.url, false).toSNovel()
-        return Observable.just(parsedNovel)
-    }
-
-    override fun novelDetailsParse(response: Response): SNovel = throw UnsupportedOperationException("Not used")
 
     override fun getNovelUrl(novel: SNovel): String = ext.expandURL(novel.url, KEY_NOVEL_URL)
 
-    override fun pageListParse(response: Response): List<Page> = throw UnsupportedOperationException("Not used")
-    override fun imageUrlParse(response: Response): String = throw UnsupportedOperationException("Not used")
+    override fun getChapterUrl(chapter: SChapter): String = ext.expandURL(chapter.url, KEY_CHAPTER_URL)
 
     override suspend fun fetchPageText(page: Page): String {
         val content = String(ext.getPassage(page.url))

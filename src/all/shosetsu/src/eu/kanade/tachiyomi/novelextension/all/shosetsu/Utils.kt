@@ -1,7 +1,5 @@
 package eu.kanade.tachiyomi.novelextension.all.shosetsu
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import app.shosetsu.lib.Version
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -38,13 +36,11 @@ inline fun <T> withExtensionClassLoader(classLoader: ClassLoader, block: () -> T
 
 // === Parsing dates ==========================================================
 
-@RequiresApi(Build.VERSION_CODES.O)
 fun parseSmartDateToMillis(input: String, lang: String): Long? = parseSmartDate(input, lang)
     ?.atStartOfDay(ZoneOffset.UTC)
     ?.toInstant()
     ?.toEpochMilli()
 
-@RequiresApi(Build.VERSION_CODES.O)
 fun parseSmartDate(input: String, lang: String): LocalDate? {
     val locale = resolveLocale(lang)
     val text = normalize(input)
@@ -114,7 +110,6 @@ fun normalize(input: String): String = input
     .replace(",", "") // remove commas
     .trim()
 
-@RequiresApi(Build.VERSION_CODES.O)
 fun safeDate(year: Int, month: Int, day: Int): LocalDate? = try {
     LocalDate.of(year, month, day)
 } catch (_: Exception) {

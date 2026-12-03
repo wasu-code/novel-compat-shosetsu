@@ -1,7 +1,6 @@
 package eu.kanade.tachiyomi.novelextension.all.shosetsu
 
 import android.content.Context
-import android.os.Build
 import androidx.preference.CheckBoxPreference
 import androidx.preference.DropDownPreference
 import androidx.preference.EditTextPreference
@@ -38,9 +37,7 @@ fun Novel.Info.toSNovel(): SNovel = SNovel.create().apply {
 fun Novel.Chapter.toSChapter(lang: String = "all"): SChapter = SChapter.create().apply {
     url = link
     name = title
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        parseSmartDateToMillis(release, lang)?.let { date_upload = it }
-    }
+    parseSmartDateToMillis(release, lang)?.let { date_upload = it }
     chapter_number = order.toFloat().takeIf { it != 0f } ?: -1f // 0 is shosetsu default, -1 means try to guess the chapter number
 }
 

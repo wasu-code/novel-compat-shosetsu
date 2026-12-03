@@ -10,7 +10,7 @@ pluginManagement {
 
 dependencyResolutionManagement {
     // Modules may not declare their own repositories; everything is resolved from here.
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
     repositories {
         google()
         mavenCentral()
