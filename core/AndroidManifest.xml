@@ -5,9 +5,17 @@
 
     <application android:icon="@mipmap/ic_launcher" android:allowBackup="false" android:label="${appName}">
 
+        <!-- Tsundoku metadata -->
         <meta-data android:name="tachiyomi.novelextension.class" android:value="${extClass}" />
-        <meta-data android:name="tachiyomi.novelextension.nsfw" android:value="${nsfw}" />
         <meta-data android:name="tachiyomi.novelextension.novel" android:value="1" />
+
+        <!-- tachiyomix 1.6 -->
+        <meta-data android:name="tachiyomix.name" android:value="${extName}" />
+        <meta-data android:name="tachiyomix.contentWarning" android:value="${contentWarning}" />
+        <meta-data android:name="tachiyomix.extensionLib" android:value="${extensionLib}" />
+
+        <!-- Pre-1.6 flag, kept for hosts that do not read tachiyomix.contentWarning -->
+        <meta-data android:name="tachiyomi.extension.nsfw" android:value="${nsfw}" />
 
     </application>
 

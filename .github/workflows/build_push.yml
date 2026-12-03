@@ -18,9 +18,6 @@ concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: true
 
-env:
-  CI_CHUNK_SIZE: 65
-
 jobs:
   build_individual:
     name: Build individual modules
@@ -36,37 +33,41 @@ jobs:
         uses: actions/setup-java@v4
         with:
           java-version: 17
-          distribution: adopt
+          distribution: temurin
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Prepare signing key
         run: |
           echo "${{ secrets.SIGNING_KEY }}" | base64 -d > signingkey.jks
 
-      - name: Build extensions (chunk ${{ matrix.chunk }})
-        uses: gradle/gradle-build-action@v2
+      - name: Build extensions
         env:
           ALIAS: ${{ secrets.ALIAS }}
           KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        with:
-          arguments: assembleRelease
+        run: ./gradlew assembleRelease
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
-        if: github.repository == 'wasu-code/novel-compat-shosetsu'
+        if: ${{ !github.event.repository.fork }}
         with:
           name: "individual-apks"
-          path: "**/*.apk"
+          path: |
+            **/build/outputs/apk/release/*.apk
+            **/build/source-info.json
           retention-days: 1
 
       - name: Clean up CI files
-        run: rm signingkey.jks
+        if: always()
+        run: rm -f signingkey.jks
 
   publish_repo:
     name: Publish repo
     needs:
       - build_individual
-    if: github.repository == 'wasu-code/novel-compat-shosetsu'
+    if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
     steps:
       - name: Download APK artifacts
@@ -74,41 +75,53 @@ jobs:
         with:
           path: ~/apk-artifacts
 
-      - name: Set up JDK
-        uses: actions/setup-java@v4
-        with:
-          java-version: 17
-          distribution: adopt
-
       - name: Checkout main branch
         uses: actions/checkout@v4
         with:
           ref: main
           path: main
 
-      - name: Make scripts executable
+      - name: Check for repo branch
+        id: repo_branch
         run: |
-          chmod +x ./main/.github/scripts/move-apks.sh
-          chmod +x ./main/.github/scripts/commit-repo.sh
-          chmod +x ./main/.github/scripts/create-repo.sh
-
-      - name: Create repo artifacts
-        run: |
-          cd main
-          ./.github/scripts/move-apks.sh
-          INSPECTOR_LINK="$(curl -s "https://api.github.com/repos/NovelSourcery/extensions-inspector/releases/latest" | jq -r '.assets[0].browser_download_url')"
-          curl -L "$INSPECTOR_LINK" -o ./Inspector.jar
-          java -Xverify:none -jar ./Inspector.jar "apk" "output.json" "tmp"
-          ./.github/scripts/create-repo.sh
+          if git -C main ls-remote --exit-code --heads origin repo > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Checkout repo branch
+        if: steps.repo_branch.outputs.exists == 'true'
         uses: actions/checkout@v4
         with:
           ref: repo
           path: repo
           persist-credentials: true # Required for pushing
 
+      - name: Create orphan repo branch
+        if: steps.repo_branch.outputs.exists == 'false'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir repo
+          cd repo
+          git init --initial-branch=repo
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+
+      - name: Create repo
+        run: |
+          cd repo
+          python ../main/.github/scripts/publish-repo.py
+
       - name: Deploy repo
         run: |
           cd repo
-          ../main/.github/scripts/commit-repo.sh
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add -A
+          if [ -n "$(git status --porcelain)" ]; then
+              git commit -m "Update extensions repo"
+              git push origin HEAD:repo
+          else
+              echo "No changes to commit"
+          fi

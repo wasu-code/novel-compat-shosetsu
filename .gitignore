@@ -5,6 +5,7 @@
 build/
 /captures
 .idea/
+.vscode/
 *.iml
 repo/
 apk/

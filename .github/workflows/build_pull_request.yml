@@ -29,8 +29,10 @@ jobs:
           java-version: 17
           distribution: temurin
 
-      - name: Build extensions
-        uses: gradle/gradle-build-action@v2
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          arguments: assembleDebug
           cache-read-only: true
+
+      - name: Build extensions
+        run: ./gradlew assembleDebug

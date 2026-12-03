@@ -1,30 +1,16 @@
 plugins {
-    id("com.android.library")
-    id("keiyoushi.lint")
+    alias(libs.plugins.android.library)
+    id("base-android")
 }
 
+// :core contains no code. It only ships the manifest template and the default launcher icons that
+// every extension inherits (an extension can override the icons with its own res/ folder).
 android {
-    compileSdk = AndroidConfig.compileSdk
-
-    defaultConfig {
-        minSdk = AndroidConfig.minSdk
+    sourceSets {
+        named("main") {
+            manifest.srcFile("AndroidManifest.xml")
+            res.directories.clear()
+            res.directories.add("res")
+        }
     }
-
-    namespace = "extensions.core"
-
-    buildFeatures {
-        resValues = false
-        shaders = false
-    }
-}
-
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-opt-in=kotlinx.serialization.ExperimentalSerializationApi")
-        freeCompilerArgs.add("-Xcontext-parameters")
-    }
-}
-
-dependencies {
-    compileOnly(versionCatalogs.named("libs").findBundle("common").get())
 }
