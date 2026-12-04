@@ -11,3 +11,54 @@ If you are creating a non-manga repository, ensure that the following files are 
 + [`core/AndroidManifest.xml`](./core/AndroidManifest.xml) - Metadata expected by the host application.
 + [`gradle/build-logic/src/main/kotlin/Constants.kt`](./gradle/build-logic/src/main/kotlin/Constants.kt) - The target `EXTENSION_LIB` version.
 + [`gradle/build-logic/src/main/kotlin/ExtensionPlugin.kt`](./gradle/build-logic/src/main/kotlin/ExtensionPlugin.kt) - Namespace used for `appId` (e.g. extension -> animeextension)
+
+<details>
+  <summary>
+    
+## Using the template in your project
+
+  </summary>
+  
+
+## Using template
+
+Let's say you have repo `foo`. In `foo`:
+
+```
+git remote add template https://github.com/wasu-code/tachi-extensions-template.git
+git fetch template
+```
+
+You should now have two remotes (you can check with `git remote`):
+
+```
+origin    # Your actual project repository
+template  # The template repository
+```
+
+Make sure you're on the branch you want to update (e.g. `main`) and merge the template into your repository:
+
+```
+git checkout main
+git merge template/main --allow-unrelated-histories
+```
+
+The `--allow-unrelated-histories` flag is important if the repositories were created independently and don't share Git history.
+
+Resolve any merge conflicts, then:
+
+```
+git push origin main
+```
+
+## Staying up to date
+
+Whenever template repository gets updated, you can get those changes in your project with:
+
+```
+git fetch template
+git merge template/main
+git push origin main
+```
+
+</details>
