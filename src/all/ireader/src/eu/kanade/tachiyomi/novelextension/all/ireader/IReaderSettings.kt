@@ -14,8 +14,12 @@ import eu.kanade.tachiyomi.novelextension.all.ireader.ExtensionManager.uninstall
 import eu.kanade.tachiyomi.source.ConfigurableSource
 import eu.kanade.tachiyomi.source.NovelSource
 import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.source.model.FilterList
+import eu.kanade.tachiyomi.source.model.MangasPage
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.model.SChapter
+import eu.kanade.tachiyomi.source.model.SManga
+import eu.kanade.tachiyomi.source.model.SMangaUpdate
 import kuchihige.utils.getPreference
 import kuchihige.utils.getPreferenceCount
 import kuchihige.utils.launchIO
@@ -24,7 +28,6 @@ import kuchihige.utils.removeAll
 import kuchihige.utils.removePreference
 import kuchihige.utils.runOnMain
 import kuchihige.utils.setIcon
-import rx.Observable
 import java.util.Locale
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicInteger
@@ -36,6 +39,7 @@ class IReaderSettings :
     ConfigurableSource {
     override val id: Long = ID
     val lang: String = "all"
+    override val supportsLatest: Boolean = false
 
     // `!` character to pin it to the top of the list
     override val name: String = "! IReader Settings"
@@ -402,8 +406,13 @@ class IReaderSettings :
     }
 //  === Unused ================================================================
 
-    override fun fetchPageList(chapter: SChapter): Observable<List<Page>> = throw UnsupportedOperationException("Not used")
+    val info = "To use this extension open its settings"
     override suspend fun fetchPageText(page: Page): String = throw UnsupportedOperationException("Not used")
+    override suspend fun getPopularManga(page: Int): MangasPage = throw UnsupportedOperationException(info)
+    override suspend fun getLatestUpdates(page: Int): MangasPage = throw UnsupportedOperationException("Not used")
+    override suspend fun getSearchManga(page: Int,query: String,filters: FilterList): MangasPage = throw UnsupportedOperationException(info)
+    override suspend fun getMangaUpdate(manga: SManga,chapters: List<SChapter>,fetchDetails: Boolean,fetchChapters: Boolean): SMangaUpdate = throw UnsupportedOperationException("Not used")
+    override suspend fun getPageList(chapter: SChapter): List<Page> = throw UnsupportedOperationException("Not used")
 
     companion object {
         const val ID = 738210197100101114

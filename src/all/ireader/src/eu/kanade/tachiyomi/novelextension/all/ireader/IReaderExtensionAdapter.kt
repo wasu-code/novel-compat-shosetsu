@@ -10,13 +10,10 @@ import eu.kanade.tachiyomi.source.model.MangasPage
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
+import eu.kanade.tachiyomi.source.model.SMangaUpdate
 import eu.kanade.tachiyomi.source.online.HttpSource
 import ireader.core.source.model.ChapterInfo
 import keiyoushi.utils.getPreferences
-import kotlinx.coroutines.runBlocking
-import okhttp3.Request
-import okhttp3.Response
-import rx.Observable
 import ireader.core.source.CatalogSource as IReaderCatalogueSource
 import ireader.core.source.HttpSource as IReaderHttpSource
 
@@ -57,44 +54,37 @@ open class CatalogueSourceAdapter(private val ext: IReaderCatalogueSource) :
         return desiredListingIndex.takeIf { it in ext.getListings().indices }
     }
 
-    override fun fetchPopularManga(page: Int): Observable<MangasPage> = runBlocking {
+    override suspend fun getPopularManga(page: Int): MangasPage {
         val listingIndex = getListingIndex("PRIMARY") ?: throw UnsupportedOperationException("No primary listing")
         val listing = ext.getListings()[listingIndex]
-        Observable.just(
-            ext.getMangaList(listing, page).toMangasPage(),
-        )
+        return ext.getMangaList(listing, page).toMangasPage()
     }
 
-    override fun fetchLatestUpdates(page: Int): Observable<MangasPage> = runBlocking {
+    override suspend fun getLatestUpdates(page: Int): MangasPage {
         val listingIndex = getListingIndex("SECONDARY") ?: throw UnsupportedOperationException("No secondary listing")
         val listing = ext.getListings()[listingIndex]
-        Observable.just(ext.getMangaList(listing, page).toMangasPage())
+        return ext.getMangaList(listing, page).toMangasPage()
     }
 
-    override fun fetchSearchManga(
-        page: Int,
-        query: String,
-        filters: FilterList,
-    ): Observable<MangasPage> = runBlocking {
+    override suspend fun getSearchManga(page: Int, query: String, filters: FilterList): MangasPage {
         val smth = ext.getMangaList(filters.toFilterList(), page)
-        Observable.just(smth.toMangasPage())
+        return smth.toMangasPage()
     }
 
     override fun getFilterList(): FilterList = ext.getFilters().toFilterList()
 
-    override suspend fun getChapterList(manga: SManga): List<SChapter> {
-        // TODO: if ext.supportsPaginatedChapters() go through all pages
-        val chapters = ext.getChapterList(manga.toMangaInfo(), emptyList())
-        return chapters.map { it.toSChapter() }.reversed()
-    }
+    override suspend fun getMangaUpdate(
+        manga: SManga,
+        chapters: List<SChapter>,
+        fetchDetails: Boolean,
+        fetchChapters: Boolean
+    ): SMangaUpdate = SMangaUpdate(
+        manga = ext.getMangaDetails(manga.toMangaInfo(), emptyList()).toSManga(),
+        chapters = ext.getChapterList(manga.toMangaInfo(), emptyList()).map { it.toSChapter() }.reversed()
+    )
 
-    override suspend fun getMangaDetails(manga: SManga): SManga {
-        val details = ext.getMangaDetails(manga.toMangaInfo(), emptyList())
-        return details.toSManga()
-    }
-
-    override fun fetchPageList(chapter: SChapter): Observable<List<Page>> = runBlocking {
-        Observable.just(listOf(Page(index = 0, url = chapter.url)))
+    override suspend fun getPageList(chapter: SChapter): List<Page> {
+        return listOf(Page(index = 0, url = chapter.url))
     }
 
     override suspend fun fetchPageText(page: Page): String {
@@ -160,31 +150,22 @@ class HttpSourceAdapter(
 
     override fun getChapterUrl(chapter: SChapter): String = getUrl(chapter.url)
 
-    override fun fetchPopularManga(page: Int): Observable<MangasPage> = c.fetchPopularManga(page)
+    override suspend fun getPopularManga(page: Int): MangasPage = c.getPopularManga(page)
 
-    override fun fetchLatestUpdates(page: Int): Observable<MangasPage> = c.fetchLatestUpdates(page)
+    override suspend fun getLatestUpdates(page: Int): MangasPage = c.getLatestUpdates(page)
 
     override fun getFilterList(): FilterList = c.getFilterList()
 
-    override fun fetchSearchManga(page: Int, query: String, filters: FilterList): Observable<MangasPage> = c.fetchSearchManga(page, query, filters)
+    override suspend fun getSearchManga(page: Int, query: String, filters: FilterList): MangasPage = c.getSearchManga(page, query, filters)
 
-    override suspend fun getMangaDetails(manga: SManga): SManga = c.getMangaDetails(manga)
+    override suspend fun getMangaUpdate(
+        manga: SManga,
+        chapters: List<SChapter>,
+        fetchDetails: Boolean,
+        fetchChapters: Boolean
+    ): SMangaUpdate = c.getMangaUpdate(manga, chapters, fetchDetails, fetchChapters)
 
-    override suspend fun getChapterList(manga: SManga): List<SChapter> = c.getChapterList(manga)
-
-    override fun fetchPageList(chapter: SChapter): Observable<List<Page>> = c.fetchPageList(chapter)
+    override suspend fun getPageList(chapter: SChapter): List<Page> = c.getPageList(chapter)
 
     override suspend fun fetchPageText(page: Page): String = c.fetchPageText(page)
-
-    // Not used
-    override fun popularMangaRequest(page: Int): Request = throw Exception("I expected it not to be used")
-    override fun popularMangaParse(response: Response): MangasPage = throw Exception("I expected it not to be used")
-    override fun searchMangaRequest(page: Int, query: String, filters: FilterList): Request = throw Exception("I expected it not to be used")
-    override fun searchMangaParse(response: Response): MangasPage = throw Exception("I expected it not to be used")
-    override fun latestUpdatesRequest(page: Int): Request = throw Exception("I expected it not to be used")
-    override fun latestUpdatesParse(response: Response): MangasPage = throw Exception("I expected it not to be used")
-    override fun mangaDetailsParse(response: Response): SManga = throw Exception("I expected it not to be used")
-    override fun chapterListParse(response: Response): List<SChapter> = throw Exception("I expected it not to be used")
-    override fun pageListParse(response: Response): List<Page> = throw Exception("I expected it not to be used")
-    override fun imageUrlParse(response: Response): String = throw Exception("I expected it not to be used")
 }
