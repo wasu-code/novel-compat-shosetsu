@@ -1,5 +1,5 @@
 [versions]
-android-gradle = "9.4.1"
+android-gradle = "9.5.3"
 kotlin = "2.4.10"
 # Versions below match what Mihon v0.20.0 (the host app) ships. We compile against them (compileOnly)
 # and the app provides them at runtime.
