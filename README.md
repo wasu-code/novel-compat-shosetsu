@@ -26,6 +26,7 @@ Let's say you have repo `foo`. In `foo`:
 
 ```
 git remote add template https://github.com/wasu-code/tachi-extensions-template.git
+git remote set-branches template main
 git fetch template
 ```
 
