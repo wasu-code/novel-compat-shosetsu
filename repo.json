@@ -1,8 +1,8 @@
 {
   "meta": {
-    "name": "Shosetsu extensions compatibility",
-    "shortName": "Shosetsu Compat",
+    "name": "Extension Compatibility Layer",
+    "shortName": "ECL",
     "website": "https://github.com/wasu-code/novel-compat-shosetsu",
-    "signingKeyFingerprint": "8a3faa1ef2b9cb5daf4de8aafcfd81dfe7f8752f0a82a1b77516f9d69bf05a93"
+    "signingKeyFingerprint": "c953a7df0670ddcb37ede0f99b837c86522c8074af81343f675c45bcb239c352"
   }
 }
