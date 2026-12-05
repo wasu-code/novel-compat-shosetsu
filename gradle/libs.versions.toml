@@ -1,5 +1,5 @@
 [versions]
-android-gradle = "9.4.1"
+android-gradle = "9.5.3"
 kotlin = "2.4.10"
 # Versions below match what Mihon v0.20.0 (the host app) ships. We compile against them (compileOnly)
 # and the app provides them at runtime.
@@ -17,7 +17,6 @@ kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.
 
 # Extension API (stubs only; the app provides the implementation)
 extension-stubs = { module = "com.github.tsundoku-otaku:extensions-lib", version = "v1.6.0-4" }
-
 
 # Host-provided libraries
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
