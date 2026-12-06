@@ -4,10 +4,16 @@
 ## First steps
 When setting up your implementation, make sure to start by updating [`project.properties`](./project.properties)
 
+If you want the GitHub workflow to build APKs, add the following [repository secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets#creating-secrets-for-a-repository):
++ `SIGNING_KEY` - Base64-encoded contents of the entire `.jks` keystore file.
++ `ALIAS` - Alias/name of the key inside the `.jks` keystore.
++ `KEY_STORE_PASSWORD` - Password used to open the `.jks` keystore.
++ `KEY_PASSWORD` - Password for the specific signing key identified by `ALIAS`.
+
 ## Considerations
 
 If you are creating a non-manga repository, ensure that the following files are properly adapted to your project's purpose:
-+ [`gradle/libs.versions.toml`](./gradle/libs.versions.toml) -  Dependencies required by your project, especially the extension library (e.g. Tachiyomix) being used.
++ [`gradle/libs.versions.toml`](./gradle/libs.versions.toml) - Dependencies required by your project, especially the extension library (e.g. Tachiyomix) being used.
 + [`core/AndroidManifest.xml`](./core/AndroidManifest.xml) - Metadata expected by the host application.
 + [`gradle/build-logic/src/main/kotlin/Constants.kt`](./gradle/build-logic/src/main/kotlin/Constants.kt) - The target `EXTENSION_LIB` version.
 + [`gradle/build-logic/src/main/kotlin/ExtensionPlugin.kt`](./gradle/build-logic/src/main/kotlin/ExtensionPlugin.kt) - Namespace used for `appId` (e.g. extension -> animeextension)
