@@ -32,9 +32,9 @@ jspecify = { module = "org.jspecify:jspecify", version = "1.0.1" }
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 okhttp-brotli = { module = "com.squareup.okhttp3:okhttp-brotli", version.ref = "okhttp" }
 okhttp-zstd = { module = "com.squareup.okhttp3:okhttp-zstd", version.ref = "okhttp" }
+preference-ktx = { group = "androidx.preference", name = "preference-ktx", version.ref = "preferenceKtxVersion" }
 
 # Optional, not part of the `common` bundle: add with compileOnly(libs.xxx) where needed
-preference-ktx = { group = "androidx.preference", name = "preference-ktx", version.ref = "preferenceKtxVersion" }
 documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfileVersion" }
 
 [plugins]
@@ -49,5 +49,6 @@ common = [
     "kotlin-stdlib", "coroutines-core", "coroutines-android", "injekt",
     "kotlin-protobuf", "kotlin-json", "kotlin-json-okio",
     "jsoup", "jspecify", "okhttp", "okhttp-brotli", "okhttp-zstd",
+    "preference-ktx",
     "extension-stubs",
 ]
