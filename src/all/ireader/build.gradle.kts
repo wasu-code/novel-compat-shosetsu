@@ -13,8 +13,6 @@ extension {
 }
 
 dependencies {
-    compileOnly(libs.preference.ktx)
-
     //noinspection UseTomlInstead
     implementation("io.github.ireaderorg:source-api:1.5.1") {
         exclude(group = "com.squareup.okhttp3")

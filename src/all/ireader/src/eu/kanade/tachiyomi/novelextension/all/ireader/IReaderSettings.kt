@@ -20,14 +20,8 @@ import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.source.model.SMangaUpdate
-import kuchihige.utils.getPreference
-import kuchihige.utils.getPreferenceCount
 import kuchihige.utils.launchIO
-import kuchihige.utils.newPreference
-import kuchihige.utils.removeAll
-import kuchihige.utils.removePreference
 import kuchihige.utils.runOnMain
-import kuchihige.utils.setIcon
 import java.util.Locale
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicInteger
@@ -106,12 +100,12 @@ class IReaderSettings :
             setDefaultValue(setOf("all", userLang))
         }.also(filterCategory::addPreference)
 
-        newPreference(screen.context) {
+        Preference(screen.context).apply {
             setIcon(android.R.drawable.ic_menu_info_details)
             summary = "Some repositories use malformed language codes for extensions. To display those use Global Search below or unselect all languages in language filter."
         }.also(filterCategory::addPreference)
 
-        newPreference(screen.context) {
+        Preference(screen.context).apply {
             setIcon(android.R.drawable.ic_menu_search)
             setOnPreferenceClickListener {
                 val input = EditText(screen.context).apply {
@@ -203,7 +197,7 @@ class IReaderSettings :
         // Every new update invalidates previous requests
         val generation = requestGeneration.incrementAndGet()
 
-        val toRemove = (0 until screen.getPreferenceCount())
+        val toRemove = (0 until screen.preferenceCount)
             .mapNotNull { screen.getPreference(it) }
             .filter { it.key?.startsWith("repo_") == true }
         toRemove.forEach { screen.removePreference(it) }
@@ -219,9 +213,9 @@ class IReaderSettings :
             }.also(screen::addPreference)
 
             category.addPreference(
-                newPreference(context) {
+                Preference(context).apply {
                     title = "Loading…"
-                    setEnabled(false)
+                    isEnabled = false
                 },
             )
 
@@ -240,9 +234,9 @@ class IReaderSettings :
                         category.removeAll()
                         if (filteredExtensions.isEmpty()) {
                             category.addPreference(
-                                newPreference(context) {
+                                Preference(context).apply {
                                     title = if (extensions.isEmpty()) "No extensions found" else "No extensions match selected filters"
-                                    setEnabled(false)
+                                    isEnabled = false
                                 },
                             )
                         } else {
@@ -262,10 +256,10 @@ class IReaderSettings :
 
                         category.removeAll()
                         category.addPreference(
-                            newPreference(context) {
+                            Preference(context).apply {
                                 title = "Failed to load"
                                 summary = e.message
-                                setEnabled(false)
+                                isEnabled = false
                             },
                         )
                     }
@@ -315,7 +309,7 @@ class IReaderSettings :
         context: Context,
         ext: RepoExtension,
         repoUrl: String,
-    ): Preference = newPreference(context) {
+    ): Preference = Preference(context).apply {
         title = ext.name
         summary = """
             ${ext.lang} •  ${ext.version} ${"→ ${ext.installedVersionName()}".takeIf { ext.hasUpdate() } ?: ""}
@@ -340,16 +334,16 @@ class IReaderSettings :
                 .setTitle("Manage Extension")
                 .setIcon(android.R.drawable.ic_dialog_dialer)
                 .setItems(items) { _, which ->
-                    setEnabled(false)
+                    isEnabled = false
                     updateExtensionIcon(ExtensionState.Processing)
 
                     when (which) {
                         0 -> installExtension(ext, repoUrl) {
-                            setEnabled(true)
+                            isEnabled = true
                             updateExtensionIcon(ExtensionState.Installed)
                         }
                         1 -> uninstallExtension(ext) {
-                            setEnabled(true)
+                            isEnabled = true
                             updateExtensionIcon(ExtensionState.Removed)
                         }
                     }
