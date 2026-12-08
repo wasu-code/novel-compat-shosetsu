@@ -17,7 +17,6 @@ import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.model.SChapter
 import keiyoushi.utils.getPreferences
 import kuchihige.source.NovelHttpSource
-import kuchihige.utils.setIcon
 import app.shosetsu.lib.Filter as ShosetsuFilter
 
 /**

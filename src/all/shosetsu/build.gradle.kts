@@ -13,8 +13,6 @@ extension {
 }
 
 dependencies {
-    compileOnly(libs.preference.ktx)
-
     //noinspection UseTomlInstead
     implementation("app.shosetsu.lib:kotlin-lib:1.4.1") {
         // already in host app,

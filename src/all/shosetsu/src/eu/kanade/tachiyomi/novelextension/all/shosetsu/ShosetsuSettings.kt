@@ -22,14 +22,8 @@ import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.source.model.SMangaUpdate
-import kuchihige.utils.getPreference
-import kuchihige.utils.getPreferenceCount
 import kuchihige.utils.launchIO
-import kuchihige.utils.newPreference
-import kuchihige.utils.removeAll
-import kuchihige.utils.removePreference
 import kuchihige.utils.runOnMain
-import kuchihige.utils.setIcon
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 import java.util.Locale
@@ -80,28 +74,25 @@ class ShosetsuSettings :
         // remove prefs added by host app, we don't need them for this dummy source
         screen.removeAll()
 
-        Preference::class.java
-            .getConstructor(Context::class.java)
-            .newInstance(screen.context)
-            .apply {
-                summary = """Extensions that rely on injecting scripts/styles may require enabling "Enable embedded CSS" and "Enable embedded JS" in reader settings for full compatibility"""
-                setIcon(android.R.drawable.ic_menu_info_details)
-                setOnPreferenceClickListener {
-                    AlertDialog.Builder(screen.context)
-                        .setMessage(
-                            """
-                            1. Open any chapter.
-                            2. Click on ⚙️ icon on the bottom bar.
-                            3. Navigate to the last tab.
-                            4. Enable "☑️ Enable embedded CSS"
-                                and       "☑️ Enable embedded JS"
-                            """.trimIndent(),
-                        )
-                        .show()
-                    false
-                }
+        Preference(screen.context).apply {
+            summary = """Extensions that rely on injecting scripts/styles may require enabling "Enable embedded CSS" and "Enable embedded JS" in reader settings for full compatibility"""
+            setIcon(android.R.drawable.ic_menu_info_details)
+            setOnPreferenceClickListener {
+                AlertDialog.Builder(screen.context)
+                    .setMessage(
+                        """
+                        1. Open any chapter.
+                        2. Click on ⚙️ icon on the bottom bar.
+                        3. Navigate to the last tab.
+                        4. Enable "☑️ Enable embedded CSS"
+                            and       "☑️ Enable embedded JS"
+                        """.trimIndent(),
+                    )
+                    .show()
+                false
             }
-            .also(screen::addPreference)
+        }
+        .also(screen::addPreference)
 
         val allRepos = EditTextPreference(screen.context).apply {
             key = "REPOS"
@@ -152,7 +143,7 @@ class ShosetsuSettings :
             setDefaultValue(setOf("all", userLang))
         }.also(filterCategory::addPreference)
 
-        newPreference(screen.context) {
+        Preference(screen.context).apply {
             setIcon(android.R.drawable.ic_menu_search)
             setOnPreferenceClickListener {
                 val input = EditText(screen.context).apply {
@@ -258,7 +249,7 @@ class ShosetsuSettings :
         // Every new update invalidates previous requests
         val generation = requestGeneration.incrementAndGet()
 
-        val toRemove = (0 until screen.getPreferenceCount())
+        val toRemove = (0 until screen.preferenceCount)
             .mapNotNull { screen.getPreference(it) }
             .filter { it.key?.startsWith("repo_") == true }
         toRemove.forEach { screen.removePreference(it) }
@@ -274,9 +265,9 @@ class ShosetsuSettings :
             }.also(screen::addPreference)
 
             category.addPreference(
-                newPreference(context) {
+                Preference(context).apply {
                     title = "Loading…"
-                    setEnabled(false)
+                    isEnabled = false
                 },
             )
 
@@ -295,9 +286,9 @@ class ShosetsuSettings :
                         category.removeAll()
                         if (filteredExtensions.isEmpty()) {
                             category.addPreference(
-                                newPreference(context) {
+                                Preference(context).apply {
                                     title = if (extensions.isEmpty()) "No extensions found" else "No extensions match selected filters"
-                                    setEnabled(false)
+                                    isEnabled = false
                                 },
                             )
                         } else {
@@ -321,10 +312,10 @@ class ShosetsuSettings :
 
                         category.removeAll()
                         category.addPreference(
-                            newPreference(context) {
+                            Preference(context).apply {
                                 title = "Failed to load"
                                 summary = e.message
-                                setEnabled(false)
+                                isEnabled = false
                             },
                         )
                     }
@@ -361,7 +352,7 @@ class ShosetsuSettings :
         context: Context,
         ext: ShosetsuExtension,
         showId: Boolean,
-    ): Preference = newPreference(context) {
+    ): Preference = Preference(context).apply {
         title = ext.name
         summary = """
             ${ext.lang} • ${ext.getVersionString()} ${if (showId) " • 🆔 ${ext.id}" else ""}
@@ -378,7 +369,7 @@ class ShosetsuSettings :
                 .setTitle("Manage Extension")
                 .setIcon(android.R.drawable.ic_dialog_dialer)
                 .setItems(items) { _, which ->
-                    setEnabled(false)
+                    isEnabled = false
                     updateExtensionIcon(ExtensionState.Processing)
 
                     when (which) {
@@ -469,7 +460,7 @@ class ShosetsuSettings :
                 } else {
                     updateExtensionIcon(ExtensionState.OperationFailed)
                 }
-                setEnabled(true)
+                isEnabled = true
             }
         }
     }
