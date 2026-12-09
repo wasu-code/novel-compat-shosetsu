@@ -7,7 +7,7 @@ import app.shosetsu.lib.json.RepoExtension
 import app.shosetsu.lib.lua.LuaExtension
 import app.shosetsu.lib.lua.LuaLibrary
 import app.shosetsu.lib.lua.shosetsuGlobals
-import kuchihige.utils.extensionfactory.ExtensionState
+import kuchihige.extensionfactory.ExtensionState
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL

@@ -6,15 +6,15 @@ import eu.kanade.tachiyomi.novelextension.all.ireader.ExtensionManager.installEx
 import eu.kanade.tachiyomi.novelextension.all.ireader.ExtensionManager.uninstallExtension
 import eu.kanade.tachiyomi.source.NovelSource
 import eu.kanade.tachiyomi.source.model.Page
-import kuchihige.utils.extensionfactory.ExtensionListAdapter
-import kuchihige.utils.extensionfactory.ExtensionListFilters
-import kuchihige.utils.extensionfactory.FactorySettingsScreen
-import kuchihige.utils.extensionfactory.FactorySettingsSource
-import kuchihige.utils.extensionfactory.ExtensionState
-import kuchihige.utils.extensionfactory.LoadedRepo
-import kuchihige.utils.extensionfactory.finishExtensionAction
-import kuchihige.utils.extensionfactory.setExtensionState
-import kuchihige.utils.extensionfactory.setManageDialog
+import kuchihige.extensionfactory.ExtensionListAdapter
+import kuchihige.extensionfactory.ExtensionListFilters
+import kuchihige.extensionfactory.FactorySettingsScreen
+import kuchihige.extensionfactory.FactorySettingsSource
+import kuchihige.extensionfactory.ExtensionState
+import kuchihige.extensionfactory.LoadedRepo
+import kuchihige.extensionfactory.finishExtensionAction
+import kuchihige.extensionfactory.setExtensionState
+import kuchihige.extensionfactory.setManageDialog
 
 class IReaderSettings : FactorySettingsSource<RepoExtension>(), NovelSource {
     override val id: Long = ID

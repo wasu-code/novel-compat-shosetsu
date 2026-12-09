@@ -8,16 +8,16 @@ import androidx.core.net.toUri
 import androidx.preference.Preference
 import eu.kanade.tachiyomi.source.NovelSource
 import eu.kanade.tachiyomi.source.model.Page
-import kuchihige.utils.extensionfactory.ExtensionListAdapter
-import kuchihige.utils.extensionfactory.ExtensionListFilters
-import kuchihige.utils.extensionfactory.FactorySettingsScreen
-import kuchihige.utils.extensionfactory.FactorySettingsSource
-import kuchihige.utils.extensionfactory.ExtensionState
-import kuchihige.utils.extensionfactory.FilterKey
-import kuchihige.utils.extensionfactory.LoadedRepo
-import kuchihige.utils.extensionfactory.runExtensionAction
-import kuchihige.utils.extensionfactory.setExtensionState
-import kuchihige.utils.extensionfactory.setManageDialog
+import kuchihige.extensionfactory.ExtensionListAdapter
+import kuchihige.extensionfactory.ExtensionListFilters
+import kuchihige.extensionfactory.FactorySettingsScreen
+import kuchihige.extensionfactory.FactorySettingsSource
+import kuchihige.extensionfactory.ExtensionState
+import kuchihige.extensionfactory.FilterKey
+import kuchihige.extensionfactory.LoadedRepo
+import kuchihige.extensionfactory.runExtensionAction
+import kuchihige.extensionfactory.setExtensionState
+import kuchihige.extensionfactory.setManageDialog
 import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.get
 
