@@ -7,6 +7,7 @@ import app.shosetsu.lib.json.RepoExtension
 import app.shosetsu.lib.lua.LuaExtension
 import app.shosetsu.lib.lua.LuaLibrary
 import app.shosetsu.lib.lua.shosetsuGlobals
+import kuchihige.utils.extensionfactory.ExtensionState
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
@@ -19,29 +20,6 @@ fun sha256(input: String): String {
     val digest = MessageDigest.getInstance("SHA-256")
     return digest.digest(input.toByteArray())
         .joinToString("") { "%02x".format(it) }
-}
-
-sealed class ExtensionState {
-    /** Extension is available to download */
-    data object Available : ExtensionState()
-
-    /** In process of (un)installing the extension */
-    data object Processing : ExtensionState()
-
-    /** Extension is installed */
-    data object Installed : ExtensionState()
-
-    /** Extension is installed and remote repo offers a higher version */
-    data object UpdatePending : ExtensionState()
-
-    /** Extension is installed but do not appear in a repository associated with it */
-    data object Orphaned : ExtensionState()
-
-    /** Operation taken on the extension failed */
-    data object OperationFailed : ExtensionState()
-
-    /** Extension was just removed */
-    data object Removed : ExtensionState()
 }
 
 object ExtensionRegistry {
