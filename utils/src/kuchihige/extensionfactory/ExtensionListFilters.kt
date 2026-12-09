@@ -1,4 +1,4 @@
-package kuchihige.utils.extensionfactory
+package kuchihige.extensionfactory
 
 /**
  * Identity-based key for one filter value.
