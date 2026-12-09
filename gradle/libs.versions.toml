@@ -7,8 +7,9 @@ coroutines = "1.11.0"
 serialization = "1.11.0"
 okhttp = "5.4.0"
 jsoup = "1.22.2"
-preferenceKtxVersion = "1.2.1"
-documentfileVersion = "1.1.0"
+preference-ktx = "1.2.1"
+documentfile = "1.1.0"
+unifile = "08f224c8f9"
 
 [libraries]
 # Used by the build itself (gradle/build-logic and the root build)
@@ -32,10 +33,11 @@ jspecify = { module = "org.jspecify:jspecify", version = "1.0.1" }
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 okhttp-brotli = { module = "com.squareup.okhttp3:okhttp-brotli", version.ref = "okhttp" }
 okhttp-zstd = { module = "com.squareup.okhttp3:okhttp-zstd", version.ref = "okhttp" }
-preference-ktx = { group = "androidx.preference", name = "preference-ktx", version.ref = "preferenceKtxVersion" }
+preference-ktx = { group = "androidx.preference", name = "preference-ktx", version.ref = "preference-ktx" }
 
 # Optional, not part of the `common` bundle: add with compileOnly(libs.xxx) where needed
-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfileVersion" }
+documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
+unifile = { module = "com.github.mihon:unifile", version.ref = "unifile" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "android-gradle" }
