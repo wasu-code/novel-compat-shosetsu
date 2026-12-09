@@ -1,4 +1,4 @@
-package kuchihige.utils.extensionfactory
+package kuchihige.extensionfactory
 
 import eu.kanade.tachiyomi.source.ConfigurableSource
 import eu.kanade.tachiyomi.source.Source

@@ -1,4 +1,4 @@
-package kuchihige.utils.extensionfactory
+package kuchihige.extensionfactory
 
 import java.util.Locale
 

@@ -1,4 +1,4 @@
-package kuchihige.utils.extensionfactory
+package kuchihige.extensionfactory
 
 import android.util.Log
 import androidx.preference.PreferenceCategory
