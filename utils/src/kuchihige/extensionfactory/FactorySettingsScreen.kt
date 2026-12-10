@@ -215,6 +215,11 @@ class FactorySettingsScreen(
         if (enabledReposPref == null && reposField != null) {
             filters = filters.with(ExtensionFilters.Repos, filters.allRepos)
         }
+        refresh()
+    }
+
+    /** Re-renders the current filter snapshot after an external settings change. */
+    fun refresh() {
         onFiltersChanged(filters)
     }
 
