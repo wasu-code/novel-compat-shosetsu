@@ -1,6 +1,5 @@
 package kuchihige.extensionfactory
 
-import android.R
 import android.app.AlertDialog
 import android.content.Context
 import androidx.preference.Preference
@@ -31,7 +30,7 @@ fun Preference.setManageDialog(
     setOnPreferenceClickListener {
         AlertDialog.Builder(context)
             .setTitle("Manage Extension")
-            .setIcon(R.drawable.ic_dialog_dialer)
+            .setIcon(android.R.drawable.ic_dialog_dialer)
             .setItems(arrayOf("Install/Update", "Uninstall")) { _, which ->
                 isEnabled = false
                 setExtensionState(ExtensionState.Processing)
