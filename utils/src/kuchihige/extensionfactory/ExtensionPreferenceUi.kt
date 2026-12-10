@@ -55,7 +55,7 @@ fun Preference.finishExtensionAction(success: Boolean, successState: ExtensionSt
  * [onSuccess] runs on the main thread after the icon was updated (e.g. to reload the host app).
  */
 fun Preference.runExtensionAction(
-    action: () -> Boolean,
+    action: suspend () -> Boolean,
     successState: ExtensionState,
     onSuccess: () -> Unit = {},
 ) {
