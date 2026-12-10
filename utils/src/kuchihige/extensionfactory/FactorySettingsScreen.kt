@@ -1,6 +1,5 @@
 package kuchihige.extensionfactory
 
-import android.R
 import android.app.AlertDialog
 import android.content.Context
 import android.widget.EditText
@@ -105,7 +104,7 @@ class FactorySettingsScreen(
     /** Static info row, optionally with a dialog shown on click. */
     fun addInfo(
         summary: String,
-        iconRes: Int = R.drawable.ic_menu_info_details,
+        iconRes: Int = android.R.drawable.ic_menu_info_details,
         into: PreferenceGroup = screen,
         onClick: ((Context) -> Unit)? = null,
     ): Preference {
@@ -192,7 +191,7 @@ class FactorySettingsScreen(
     /** Search row with Search / Global search / Clear. */
     fun addSearch(into: PreferenceGroup = screen): Preference =
         Preference(context).apply {
-            setIcon(R.drawable.ic_menu_search)
+            setIcon(android.R.drawable.ic_menu_search)
             setOnPreferenceClickListener {
                 showSearchDialog(this)
                 false
