@@ -73,7 +73,7 @@ class FactorySettingsScreen(
         title: String,
         summary: String,
         default: Boolean = false,
-        into: PreferenceGroup = screen,
+        into: PreferenceGroup = filterCategory ?: screen,
     ): CheckBoxPreference {
         val pref = CheckBoxPreference(context).apply {
             this.key = prefKey
