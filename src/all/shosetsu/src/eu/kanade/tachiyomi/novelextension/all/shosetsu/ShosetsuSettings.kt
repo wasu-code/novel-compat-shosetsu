@@ -1,10 +1,7 @@
 package eu.kanade.tachiyomi.novelextension.all.shosetsu
 
 import android.app.AlertDialog
-import android.app.Application
 import android.content.Context
-import android.content.Intent
-import androidx.core.net.toUri
 import androidx.preference.Preference
 import eu.kanade.tachiyomi.source.NovelSource
 import eu.kanade.tachiyomi.source.model.Page
@@ -18,30 +15,12 @@ import kuchihige.extensionfactory.LoadedRepo
 import kuchihige.extensionfactory.runExtensionAction
 import kuchihige.extensionfactory.setExtensionState
 import kuchihige.extensionfactory.setManageDialog
-import uy.kohesive.injekt.Injekt
-import uy.kohesive.injekt.api.get
 
 class ShosetsuSettings : FactorySettingsSource<ShosetsuExtension>(), NovelSource {
     override val id: Long = ID
 
     // `!` character to pin it to the top of the list
     override val name: String = "! 书 Shosetsu Settings"
-
-    private val hostContext by lazy { Injekt.get<Application>() }
-
-    /**
-     * Prompt host app to reload all extensions.
-     * That will make newly installed Shosetsu extensions appear in the host app without app restart.
-     */
-    fun reloadExtensions() {
-        val applicationId = hostContext.packageName // theoretically should be BuildConfig.APPLICATION_ID of host app
-        val extensionPackageName = this::class.java.`package`?.name
-        Intent("$applicationId.ACTION_EXTENSION_REPLACED").apply {
-            data = "package:$extensionPackageName".toUri()
-            `package` = hostContext.packageName
-            hostContext.sendBroadcast(this)
-        }
-    }
 
     override val adapter: ExtensionListAdapter<ShosetsuExtension> = object : ExtensionListAdapter<ShosetsuExtension> {
         override suspend fun load(repoUrl: String): LoadedRepo<ShosetsuExtension> {
@@ -121,14 +100,14 @@ class ShosetsuSettings : FactorySettingsSource<ShosetsuExtension>(), NovelSource
                 runExtensionAction(
                     action = { ExtensionManager.downloadExtension(ext) != null },
                     successState = ExtensionState.Installed,
-                    onSuccess = { reloadExtensions() },
+                    onSuccess = { reloadHostExtensions() },
                 )
             },
             onUninstall = {
                 runExtensionAction(
                     action = { ExtensionManager.deleteExtension(ext) },
                     successState = ExtensionState.Removed,
-                    onSuccess = { reloadExtensions() },
+                    onSuccess = { reloadHostExtensions() },
                 )
             },
         )
