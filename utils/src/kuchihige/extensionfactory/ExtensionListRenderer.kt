@@ -115,7 +115,7 @@ class ExtensionListRenderer<T>(
         }
     }
 
-    private companion object {
+    companion object {
         /** Keys with this prefix are removed on every render. */
         const val CATEGORY_PREFIX = "REPO_"
     }

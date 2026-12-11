@@ -1,6 +1,9 @@
 package kuchihige.extensionfactory
 
+import android.content.Intent
+import androidx.core.net.toUri
 import androidx.preference.PreferenceScreen
+import keiyoushi.utils.applicationContext
 
 /**
  * Base class for a "browse repos and install extensions" settings source.
@@ -32,6 +35,20 @@ abstract class FactorySettingsSource<T> : SettingsSource() {
 
     protected open val logTag: String
         get() = this::class.java.simpleName
+
+    /**
+     * Prompt host app to reload all extensions.
+     * That will make newly installed or removed extensions appear in the host app without app restart.
+     */
+    protected fun reloadHostExtensions() {
+        val applicationId = applicationContext.packageName // theoretically should be BuildConfig.APPLICATION_ID of host app
+        val extensionPackageName = this::class.java.`package`?.name
+
+        val intent = Intent("$applicationId.ACTION_EXTENSION_REPLACED")
+        intent.data = "package:$extensionPackageName".toUri()
+        intent.`package` = applicationContext.packageName
+        applicationContext.sendBroadcast(intent)
+    }
 
     final override fun setupPreferenceScreen(screen: PreferenceScreen) {
         // remove prefs added by host app, we don't need them for this dummy source

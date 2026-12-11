@@ -2,6 +2,7 @@ package kuchihige.extensionfactory
 
 import android.app.AlertDialog
 import android.content.Context
+import android.util.Log
 import android.widget.EditText
 import androidx.preference.CheckBoxPreference
 import androidx.preference.EditTextPreference
@@ -11,6 +12,8 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import java.util.Locale
+
+private const val TAG = "FactorySettings"
 
 /**
  * Builds the settings screen and keeps [filters] in sync with the preferences.
@@ -211,6 +214,7 @@ class FactorySettingsScreen(
 
     /** Reads the initial values from the preferences and renders the list. Call last. */
     fun start() {
+        warnAboutBadKeys()
         initializers.forEach { it() }
         if (enabledReposPref == null && reposField != null) {
             filters = filters.with(ExtensionFilters.Repos, filters.allRepos)
@@ -271,6 +275,26 @@ class FactorySettingsScreen(
     private fun MultiSelectListPreference.setRepoEntries(repos: Set<String>) {
         entries = repos.map { tryParseRepoName(it) }.toTypedArray()
         entryValues = repos.toTypedArray()
+    }
+
+    private fun warnAboutBadKeys() {
+        val seen = mutableSetOf<String>()
+
+        fun visit(group: PreferenceGroup) {
+            for (i in 0 until group.preferenceCount) {
+                val pref = group.getPreference(i)
+                pref.key?.let { key ->
+                    if (!seen.add(key)) {
+                        Log.w(TAG, "Preference key \"$key\" is used more than once; they will share one stored value")
+                    }
+                    if (key.startsWith(ExtensionListRenderer.CATEGORY_PREFIX)) {
+                        Log.w(TAG, "Preference key \"$key\" starts with reserved prefix \"${ExtensionListRenderer.CATEGORY_PREFIX}\"; the list renderer will remove it")
+                    }
+                }
+                if (pref is PreferenceGroup) visit(pref)
+            }
+        }
+        visit(screen)
     }
 }
 
