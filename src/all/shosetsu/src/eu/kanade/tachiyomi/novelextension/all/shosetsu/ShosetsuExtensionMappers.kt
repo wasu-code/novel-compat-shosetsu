@@ -116,7 +116,5 @@ fun ShosetsuFilter<*>.toPreference(context: Context): Preference = when (this) {
     title = name
 
     // make sure filter title is not ellipsized
-    Preference::class.java.methods
-        .firstOrNull { it.name == "setSingleLineTitle" }
-        ?.invoke(this, false)
+    isSingleLineTitle = false
 }

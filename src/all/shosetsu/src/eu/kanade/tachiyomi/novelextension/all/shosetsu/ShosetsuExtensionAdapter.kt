@@ -204,14 +204,13 @@ class ShosetsuExtensionAdapter(private val ext: LuaExtension, language: String) 
         fetchDetails: Boolean,
         fetchChapters: Boolean
     ): SNovelUpdate {
-        val n = ext.parseNovel(novel.url, false).toSNovel()
-        val ch = ext
-            .parseNovel(novel.url, true)
+        val n = ext.parseNovel(novel.url, fetchChapters)
+        val ch = if (!fetchChapters) chapters else n
             .chapters
             .map { it.toSChapter(lang) }
             .reversed()
 
-        return SNovelUpdate(n, ch)
+        return SNovelUpdate(n.toSNovel(), ch)
     }
 
     override fun getNovelUrl(novel: SNovel): String = ext.expandURL(novel.url, KEY_NOVEL_URL)
@@ -308,9 +307,7 @@ class ShosetsuExtensionAdapter(private val ext: LuaExtension, language: String) 
 
 //      === Info about extension ==============================================
 
-        Preference::class.java
-            .getConstructor(Context::class.java)
-            .newInstance(screen.context)
+        Preference(screen.context)
             .apply {
                 title = "Metadata"
                 summary = try {
@@ -327,7 +324,7 @@ class ShosetsuExtensionAdapter(private val ext: LuaExtension, language: String) 
                 } catch (e: Exception) {
                     "Error during loading metadata for this extension: ${e.message}"
                 }
-                setEnabled(false)
+                isEnabled = false
                 setIcon(android.R.drawable.ic_menu_info_details)
             }
             .also(screen::addPreference)
