@@ -5,10 +5,12 @@ plugins {
 extension {
     name = "Shosetsu"
     className = ".ShosetsuFactory"
-    versionCode = 9
+    versionCode = 10
 
     source {
         lang = "all"
+        name = "Shosetsu Repositories Support"
+        baseUrl = "https://shosetsu.app/help/guides/repositories.html"
     }
 }
 
