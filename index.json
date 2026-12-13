@@ -19,17 +19,17 @@
   {
     "name": "Shosetsu",
     "pkg": "eu.kanade.tachiyomi.novelextension.all.shosetsu",
-    "apk": "novelextension-all.shosetsu-v1.6.9.apk",
+    "apk": "novelextension-all.shosetsu-v1.6.10.apk",
     "lang": "all",
-    "code": 9,
-    "version": "1.6.9",
+    "code": 10,
+    "version": "1.6.10",
     "nsfw": 0,
     "sources": [
       {
-        "id": 7724879630807647593,
-        "name": "Shosetsu",
+        "id": 8349945465682509706,
+        "name": "Shosetsu Repositories Support",
         "lang": "all",
-        "baseUrl": ""
+        "baseUrl": "https://shosetsu.app/help/guides/repositories.html"
       }
     ]
   },
