@@ -16,7 +16,7 @@ If you are creating a non-manga repository, ensure that the following files are 
 + [`gradle/libs.versions.toml`](./gradle/libs.versions.toml) - Dependencies required by your project, especially the extension library (e.g. Tachiyomix) being used.
 + [`core/AndroidManifest.xml`](./core/AndroidManifest.xml) - Metadata expected by the host application.
 + [`gradle/build-logic/src/main/kotlin/Constants.kt`](./gradle/build-logic/src/main/kotlin/Constants.kt) - The target `EXTENSION_LIB` version.
-+ [`gradle/proguard-rules.pro`](./gradle/proguard-rules.pro) - R8 rules. Release builds keep extension code unchanged while allowing utility code to be shrunk and obfuscated. Update this file when adding or renaming utility packages.
++ [`gradle/build-logic/src/main/kotlin/ExtensionPlugin.kt`](./gradle/build-logic/src/main/kotlin/ExtensionPlugin.kt) - Namespace used for `appId` (e.g. extension -> animeextension)
 
 <details>
   <summary>

@@ -1,7 +1,7 @@
-import buildlogic.ContentWarning
-import buildlogic.ExtensionConfig
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+import buildlogic.ContentWarning
+import buildlogic.ExtensionConfig
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalogsExtension
@@ -76,11 +76,7 @@ class ExtensionPlugin : Plugin<Project> {
                     } else {
                         signingConfigs.getByName("debug")
                     }
-                    isMinifyEnabled = true
-                    proguardFiles(
-                        getDefaultProguardFile("proguard-android-optimize.txt"),
-                        rootProject.file("gradle/proguard-rules.pro"),
-                    )
+                    isMinifyEnabled = false
                     @Suppress("UnstableApiUsage")
                     vcsInfo.include = false
                 }
@@ -131,7 +127,7 @@ class ExtensionPlugin : Plugin<Project> {
         dependencies.add("implementation", dependencies.project(mapOf("path" to ":core"))) // manifest template + default launcher icon
         val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
         dependencies.addProvider("compileOnly", libs.findBundle("common").get())
-        dependencies.add("implementation", dependencies.project(mapOf("path" to ":utils")))
+        dependencies.add("implementation", dependencies.project(mapOf("path" to ":utils"))) //TODO: don't implement all utils or remove unused with R8/proguard
 
         // ---- metadata file for the repo index ----
         val iconPath = "res/mipmap-xhdpi/ic_launcher.png"
