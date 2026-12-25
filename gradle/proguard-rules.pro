@@ -3,8 +3,3 @@
 
 # These APIs are supplied by the host application at runtime.
 -dontwarn rx.**
-
-# Etc.
--dontwarn java.lang.management.**
--dontwarn javax.lang.model.**
--dontwarn com.google.errorprone.annotations.**
