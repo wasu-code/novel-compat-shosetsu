@@ -8,3 +8,5 @@
 -dontwarn java.lang.management.**
 -dontwarn javax.lang.model.**
 -dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.script.**
+-dontwarn org.apache.bcel.**
